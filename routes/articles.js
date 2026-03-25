@@ -13,6 +13,20 @@ const articles = await Article.find();
 res.json(articles);
 });
 
+router.get("/:id", async (req, res) => {
+  try {
+    const article = await Article.findById(req.params.id);
+
+    if (!article) {
+      return res.status(404).json({ message: "Article not found" });
+    }
+
+    res.json(article);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 router.put("/:id", async (req,res)=>{
 const article = await Article.findByIdAndUpdate(
 req.params.id,
